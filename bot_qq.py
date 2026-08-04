@@ -21,4 +21,6 @@ class XianXiuBot(botpy.Client):
 if __name__ == "__main__":
     intents = botpy.Intents(public_guild_messages=True, public_messages=True)
     client = XianXiuBot(intents=intents)
-    client.run(appid="你的appid", token="你的token")
+    client.run(appid="你的appid", token="你的token") 
+    python bot_qq.py
+
