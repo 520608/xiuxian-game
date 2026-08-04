@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class Player:
-    def __init__(self, uid):
+        def do_temper(self, uid):
         self.uid = uid
         self.name = f"修士{uid[-4:]}"
         self.physique = None
