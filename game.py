@@ -616,7 +616,7 @@ class Game:
             elif msg == "出关":
                 reply = self.seclusion_end(uid)
             elif msg == "磨练":
-                reply = self.temper(uid)
+                reply = self.do_temper(uid)
             elif msg == "突破":
                 reply = self.breakthrough(uid)
             elif msg == "抗劫":
