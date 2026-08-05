@@ -22,7 +22,7 @@ class Player:
         self.path = "凡途"
         self.choosing_path = False
         self.exp = 0
-        self.stones = 500000
+        self.stones = 5000
         self.merit = 1000
         self.cp = 500
         self.hp = 1000
@@ -450,9 +450,9 @@ class Game:
     def merit_buy(self, uid, item):
         p = self.gp(uid)
         prices = {
-            "精铁": 100, "寒星砂": 1000, "破境丹图纸": 5000,
-            "虚空战戟图纸": 20000, "淬骨丹图纸": 500, "聚气丹图纸": 800,
-            "洗髓丹图纸": 3000, "碧水剑图纸": 2000, "玄铁甲图纸": 2500
+            "精铁": 1000, "寒星砂": 1000, "破境丹图纸": 7000,
+            "虚空战戟图纸": 2000000, "淬骨丹图纸": 5000, "聚气丹图纸": 800,
+            "洗髓丹图纸": 30000, "碧水剑图纸": 20000, "玄铁甲图纸": 2500
         }
         cost = prices.get(item)
         if not cost: return "❌ 战功商店可买：" + ", ".join(prices.keys())
@@ -467,7 +467,7 @@ class Game:
             price = int(price_s)
         except:
             return "❌ 价格纯数字"
-        if price < 1000: return "❌ 最低1000"
+        if price < 10000: return "❌ 挂店最低1万灵石"
         if p.inv.get(item, 0) <= 0: return "❌ 背包无此物"
         p.inv[item] -= 1
         sid = self.shop_id
@@ -525,7 +525,7 @@ class Game:
             mb = int(mb_s)
         except:
             return "❌ 起拍价纯数字"
-        if mb < 10000: return "❌ 最低1万"
+        if mb < 100000: return "❌ 最低10万"
         if p.inv.get(item, 0) <= 0: return "❌ 背包无此物"
         p.inv[item] -= 1
         self.auction["pending"].append({
